@@ -1,0 +1,232 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- PWA MOBILE APP SETTINGS -->
+    <meta name="theme-color" content="#07130e">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+    <!-- APP MANIFEST -->
+    <link rel="manifest" href="manifest.json">
+
+    <title>CRICZONE PRO | Cricket Scoring</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">🏏 CRICZONE <span>PRO</span></div>
+    <div class="status" id="status">● READY</div>
+</header>
+
+<nav>
+    <button onclick="showPage('dashboard')">Dashboard</button>
+    <button onclick="showPage('teams')">Teams</button>
+    <button onclick="showPage('history')">History</button>
+</nav>
+
+<main>
+
+<section id="dashboard" class="page active">
+
+    <div class="welcome">
+        <h1>Cricket Dashboard</h1>
+        <p>Manage your match. Track every run.</p>
+    </div>
+
+    <div class="scoreboard">
+        <div class="match-badge" id="inningsLabel">MATCH CENTER</div>
+        <div class="team-title" id="battingTeam">TEAM A</div>
+
+        <div class="main-score">
+            <span id="runs">0</span>/<span id="wickets">0</span>
+        </div>
+
+        <div class="overs">
+            Overs: <span id="overs">0.0</span>
+        </div>
+
+        <div class="score-info">
+            <div>
+                <small>RUN RATE</small>
+                <h3 id="runRate">0.00</h3>
+            </div>
+            <div>
+                <small>EXTRAS</small>
+                <h3 id="extras">0</h3>
+            </div>
+            <div>
+                <small>LIMIT</small>
+                <h3 id="limit">20</h3>
+            </div>
+        </div>
+
+        <div id="targetInfo">Create a match to begin.</div>
+    </div>
+
+    <div class="card">
+        <h2>🏏 CURRENT PLAYERS</h2>
+
+        <div class="player-info">
+            <div>
+                <small>STRIKER</small>
+                <strong id="strikerName">-</strong>
+            </div>
+            <div>
+                <small>NON-STRIKER</small>
+                <strong id="nonStrikerName">-</strong>
+            </div>
+            <div>
+                <small>BOWLER</small>
+                <strong id="bowlerName">-</strong>
+            </div>
+        </div>
+
+        <div class="control-buttons">
+            <button onclick="changeBatter()">Change Striker</button>
+            <button onclick="changeBowler()">Change Bowler</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>⚡ QUICK SCORING</h2>
+
+        <div class="score-buttons">
+            <button onclick="score(0)">0</button>
+            <button onclick="score(1)">1</button>
+            <button onclick="score(2)">2</button>
+            <button onclick="score(3)">3</button>
+            <button class="four" onclick="score(4)">4</button>
+            <button class="six" onclick="score(6)">6</button>
+        </div>
+
+        <h3 class="sub-heading">EXTRA RUNS</h3>
+
+        <div class="extra-buttons">
+            <button onclick="extra('wide')">WIDE +1</button>
+            <button onclick="extra('noball')">NO BALL +1</button>
+            <button onclick="extra('bye')">BYE +1</button>
+            <button onclick="extra('legbye')">LEG BYE +1</button>
+        </div>
+
+        <button class="wicket" onclick="wicket()">WICKET</button>
+        <button class="undo" onclick="undo()">↶ UNDO LAST BALL</button>
+    </div>
+
+    <div class="card">
+        <h2>📊 MATCH INFORMATION</h2>
+
+        <div class="info-row">
+            <span>Current Over</span>
+            <strong id="currentOver">0.0</strong>
+        </div>
+
+        <div class="info-row">
+            <span>Last Ball</span>
+            <strong id="lastBall">-</strong>
+        </div>
+
+        <div class="info-row">
+            <span>Previous Innings</span>
+            <strong id="firstInningsScore">-</strong>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>🏏 LAST BALLS</h2>
+        <div id="lastBalls" class="last-balls">No balls yet</div>
+    </div>
+
+    <div class="card">
+        <h2>📋 MATCH CONTROLS</h2>
+
+        <button onclick="finishInnings()">Finish Innings</button>
+        <button onclick="finishMatch()">Finish Match</button>
+        <button onclick="newMatch()" class="danger">New Match</button>
+    </div>
+
+</section>
+
+<section id="teams" class="page">
+
+    <div class="welcome">
+        <h1>Team Management</h1>
+        <p>Manage both teams and their players.</p>
+    </div>
+
+    <div class="card">
+        <h2>🟢 TEAM A</h2>
+
+        <input id="teamAName" placeholder="Team A Name">
+
+        <div class="input-row">
+            <input id="playerA" placeholder="Enter Player Name">
+            <button onclick="addPlayer(0)">+ Add</button>
+        </div>
+
+        <div id="listA" class="player-list"></div>
+    </div>
+
+    <div class="card">
+        <h2>🔵 TEAM B</h2>
+
+        <input id="teamBName" placeholder="Team B Name">
+
+        <div class="input-row">
+            <input id="playerB" placeholder="Enter Player Name">
+            <button onclick="addPlayer(1)">+ Add</button>
+        </div>
+
+        <div id="listB" class="player-list"></div>
+    </div>
+
+    <div class="card">
+        <h2>⚙️ MATCH SETTINGS</h2>
+
+        <label>Total Overs</label>
+        <input type="number" id="matchOvers" value="20" min="1" max="100">
+
+        <label>Batting First</label>
+        <select id="battingFirst">
+            <option value="0">Team A</option>
+            <option value="1">Team B</option>
+        </select>
+
+        <button class="start" onclick="startMatch()">START MATCH →</button>
+
+        <p class="hint">Toss is not required. Select the team batting first.</p>
+    </div>
+
+</section>
+
+<section id="history" class="page">
+
+    <div class="welcome">
+        <h1>📊 Match History</h1>
+        <p>Your completed cricket matches.</p>
+    </div>
+
+    <div class="card" id="historyList">
+        No matches saved.
+    </div>
+
+    <button class="danger" onclick="clearHistory()">Clear History</button>
+
+</section>
+
+</main>
+
+<footer>
+    CRICZONE PRO © 2026 | Developed by <strong>AJAY</strong> 🏏
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>

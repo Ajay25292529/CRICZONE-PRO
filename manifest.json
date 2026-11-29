@@ -1,0 +1,9 @@
+{
+  "name": "CRICZONE PRO",
+  "short_name": "CRICZONE",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#07130e",
+  "theme_color": "#07130e",
+  "orientation": "portrait"
+}
