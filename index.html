@@ -4,18 +4,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <!-- PWA MOBILE APP SETTINGS -->
     <meta name="theme-color" content="#07130e">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
-    <!-- APP MANIFEST -->
-    <link rel="manifest" href="manifest.json">
+    <link rel="manifest" href="./manifest.json">
 
     <title>CRICZONE PRO | Cricket Scoring</title>
-
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -48,23 +44,12 @@
             <span id="runs">0</span>/<span id="wickets">0</span>
         </div>
 
-        <div class="overs">
-            Overs: <span id="overs">0.0</span>
-        </div>
+        <div class="overs">Overs: <span id="overs">0.0</span></div>
 
         <div class="score-info">
-            <div>
-                <small>RUN RATE</small>
-                <h3 id="runRate">0.00</h3>
-            </div>
-            <div>
-                <small>EXTRAS</small>
-                <h3 id="extras">0</h3>
-            </div>
-            <div>
-                <small>LIMIT</small>
-                <h3 id="limit">20</h3>
-            </div>
+            <div><small>RUN RATE</small><h3 id="runRate">0.00</h3></div>
+            <div><small>EXTRAS</small><h3 id="extras">0</h3></div>
+            <div><small>LIMIT</small><h3 id="limit">20</h3></div>
         </div>
 
         <div id="targetInfo">Create a match to begin.</div>
@@ -74,18 +59,9 @@
         <h2>🏏 CURRENT PLAYERS</h2>
 
         <div class="player-info">
-            <div>
-                <small>STRIKER</small>
-                <strong id="strikerName">-</strong>
-            </div>
-            <div>
-                <small>NON-STRIKER</small>
-                <strong id="nonStrikerName">-</strong>
-            </div>
-            <div>
-                <small>BOWLER</small>
-                <strong id="bowlerName">-</strong>
-            </div>
+            <div><small>STRIKER</small><strong id="strikerName">-</strong></div>
+            <div><small>NON-STRIKER</small><strong id="nonStrikerName">-</strong></div>
+            <div><small>BOWLER</small><strong id="bowlerName">-</strong></div>
         </div>
 
         <div class="control-buttons">
@@ -145,7 +121,6 @@
 
     <div class="card">
         <h2>📋 MATCH CONTROLS</h2>
-
         <button onclick="finishInnings()">Finish Innings</button>
         <button onclick="finishMatch()">Finish Match</button>
         <button onclick="newMatch()" class="danger">New Match</button>
@@ -162,7 +137,6 @@
 
     <div class="card">
         <h2>🟢 TEAM A</h2>
-
         <input id="teamAName" placeholder="Team A Name">
 
         <div class="input-row">
@@ -175,7 +149,6 @@
 
     <div class="card">
         <h2>🔵 TEAM B</h2>
-
         <input id="teamBName" placeholder="Team B Name">
 
         <div class="input-row">
@@ -199,7 +172,6 @@
         </select>
 
         <button class="start" onclick="startMatch()">START MATCH →</button>
-
         <p class="hint">Toss is not required. Select the team batting first.</p>
     </div>
 
@@ -228,12 +200,17 @@
 
 <script src="script.js"></script>
 
+<!-- SERVICE WORKER REGISTRATION -->
 <script>
 if ("serviceWorker" in navigator) {
     window.addEventListener("load", () => {
         navigator.serviceWorker.register("./sw.js")
-            .then(() => console.log("CRICZONE App Ready!"))
-            .catch(error => console.log("Service Worker Error:", error));
+            .then(registration => {
+                console.log("CRICZONE Service Worker Ready!");
+            })
+            .catch(error => {
+                console.error("Service Worker Error:", error);
+            });
     });
 }
 </script>
